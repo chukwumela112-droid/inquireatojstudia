@@ -46,13 +46,14 @@ footer{margin-top:48px;font-size:13px;color:var(--mut)}
 <p class="lead">Tell us about your project so we can see whether we are the right fit. It takes about 5 minutes, and every inquiry is reviewed personally.</p>
 <form id="f" novalidate></form>
 <div class="actions"><button id="go" type="button">Continue</button></div>
-<p class="note">Next you will choose how to send your answers to the studio: by email or Instagram message.</p>
+<p class="note">Next you will choose how to send your answers to the studio: by email, WhatsApp or Instagram message.</p>
 </div>
 <div id="done">
 <h1>Almost done</h1>
 <p class="lead">Your inquiry is ready. Choose how you would like to send it to the studio.</p>
 <div class="actions">
 <a id="mail" class="btn" target="_blank" rel="noopener">Send by email</a>
+<button id="wa" class="alt" type="button">Send by WhatsApp</button>
 <button id="ig" class="alt" type="button">Send by Instagram</button>
 <button id="copy" class="alt" type="button">Copy message</button>
 </div>
@@ -67,6 +68,7 @@ footer{margin-top:48px;font-size:13px;color:var(--mut)}
 // ---- Studio contact settings: fill these in ----
 const EMAIL = "chukwumela112@gmail.com";
 const IG = "oj_studia";
+const WA = "2348102943032";   // WhatsApp number, country code first, no + or spaces
 // -------------------------------------------------
 const S=[
 {t:"1. About you",f:[
@@ -137,6 +139,10 @@ document.getElementById("ig").onclick=async()=>{
 if(!IG){st("Studio Instagram is not set up yet. Please copy the message instead.");return}
 const ok=await copy();st(ok?"Message copied. Paste it into the chat and send.":"Could not copy automatically. Select the text below and copy it, then paste it into the chat.");
 window.open("https://ig.me/m/"+encodeURIComponent(IG),"_blank","noopener")};
+document.getElementById("wa").onclick=()=>{
+if(!WA){st("Studio WhatsApp is not set up yet. Please copy the message instead.");return}
+st("Opening WhatsApp with your message ready to send.");
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener")};
 document.getElementById("back").onclick=()=>{document.getElementById("done").style.display="none";document.getElementById("formView").style.display="block";st("")};
 </script>
 </body>
